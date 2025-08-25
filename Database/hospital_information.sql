@@ -1,0 +1,73 @@
+CREATE TABLE `hospital_information` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `hospital_name` varchar(255) NOT NULL,
+  `address` varchar(255) NOT NULL,
+  `phone` varchar(20) NOT NULL,
+  `website` varchar(255) NOT NULL,
+  `customer_service_phone` varchar(20) NOT NULL,
+  `customer_service_email` varchar(255) NOT NULL,
+  `emergency_department_phone` varchar(20) NOT NULL,
+  `medical_records_phone` varchar(20) NOT NULL,
+  `medical_records_email` varchar(255) NOT NULL,
+  `medical_records_hours` varchar(255) NOT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `hospital_name` (`hospital_name`)
+);
+
+-- Insert hospital information
+INSERT INTO `hospital_information` (
+  `hospital_name`, 
+  `address`, 
+  `phone`, 
+  `website`, 
+  `customer_service_phone`, 
+  `customer_service_email`, 
+  `emergency_department_phone`, 
+  `medical_records_phone`, 
+  `medical_records_email`, 
+  `medical_records_hours`
+) VALUES
+('RWJ - Hamilton', 
+ '1 Hamilton Health Pl, Hamilton Township, NJ 08690, United States',
+ '(609) 586-7900',
+ 'https://www.rwjbh.org/rwj-university-hospital-hamilton/',
+ '(609) 586-7900',
+ 'customerservice@rwjbh.org',
+ '(609) 586-7900',
+ '(609) 586-7900',
+ 'medicalrecords@rwjbh.org',
+ 'Mon-Fri: 8:00 AM - 5:00 PM'
+),
+('RWJ - New Brunswick', 
+ '1 Robert Wood Johnson Pl, New Brunswick, NJ 08901, United States',
+ '(732) 828-3000',
+ 'https://www.rwjbh.org/rwj-university-hospital-new-brunswick/',
+ '(732) 828-3000',
+ 'customerservice@rwjbh.org',
+ '(732) 828-3000',
+ '(732) 828-3000',
+ 'medicalrecords@rwjbh.org',
+ 'Mon-Fri: 8:00 AM - 5:00 PM'
+),
+('Capital Health Medical Center - Hopewell', 
+ '1 Capital Way, Pennington, NJ 08534, United States',
+ '(609) 303-4000',
+ 'https://www.capitalhealth.org/our-locations/hopewell',
+ '(609) 303-4000',
+ 'customerservice@capitalhealth.org',
+ '(609) 303-4000',
+ '(609) 303-4000',
+ 'medicalrecords@capitalhealth.org',
+ 'Mon-Fri: 8:00 AM - 5:00 PM'
+),
+('Capital Health Regional Medical Center - Trenton', 
+ '750 Brunswick Ave, Trenton, NJ 08638, United States',
+ '(609) 394-6000',
+ 'https://www.capitalhealth.org/our-locations/regional-medical-center',
+ '(609) 394-6000',
+ 'customerservice@capitalhealth.org',
+ '(609) 394-6000',
+ '(609) 394-6000',
+ 'medicalrecords@capitalhealth.org',
+ 'Mon-Fri: 8:00 AM - 5:00 PM'
+); 

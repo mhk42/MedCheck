@@ -1,0 +1,1094 @@
+html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    background: #d5effe !important;
+}
+
+.symptom-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.symptom-item {
+    background-color: #f0f9ff;
+    border: 2px solid #93c5fd;
+    border-radius: 10px;
+    padding: 12px 20px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.symptom-item:hover {
+    background-color: #dbeafe;
+    transform: translateY(-2px);
+}
+
+.symptom-item.selected {
+    background-color: #3b82f6;
+    color: white;
+    border-color: #2563eb;
+}
+
+.next-btn, .submit-btn {
+    background: #24abff !important;
+    color: #fff !important;
+    border-radius: 9999px !important;
+    font-size: 1.1rem !important;
+    font-weight: 600 !important;
+    padding: 10px 36px !important;
+    margin: 0 8px !important;
+    box-shadow: none !important;
+    border: none !important;
+    min-width: 120px;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s;
+}
+.next-btn:hover, .submit-btn:hover {
+    background: #1893db !important;
+}
+.next-btn:disabled, .submit-btn:disabled {
+    background: #b6e6fc !important;
+    color: #fff !important;
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.checkin-step {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    min-height: 350px;
+    padding: 0 0 40px 0;
+    margin: 0 auto;
+    width: 100%;
+    max-width: 100vw;
+}
+
+.checkin-step.active {
+    display: flex;
+}
+
+.pain-option {
+    background: #fca5a5 !important;
+    color: #111 !important;
+    border-radius: 9999px !important;
+    border: none !important;
+    font-size: 1.1rem;
+    font-weight: 500;
+    padding: 10px 28px !important;
+    margin: 6px 8px !important;
+    box-shadow: none !important;
+    transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+    min-width: 110px;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.pain-option:hover {
+    background: #b6e6fc !important;
+    color: #111 !important;
+}
+
+.pain-option.selected {
+    background: #ef4444 !important;
+    color: #111 !important;
+    font-weight: 700;
+    box-shadow: 0 2px 8px rgba(239,68,68,0.10);
+    border: none !important;
+}
+
+.pain-level {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background-color: #e5e7eb;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 20px;
+    transition: all 0.3s ease;
+}
+
+.pain-level:hover {
+    background-color: #d1d5db;
+}
+
+.pain-level.selected {
+    background-color: #3b82f6;
+    color: white;
+}
+
+.pain-question {
+    font-size: 28px;
+    font-weight: bold;
+    margin-bottom: 30px;
+}
+
+.highlight {
+    background-color: #fef08a;
+    padding: 2px 5px;
+    border-radius: 4px;
+}
+
+.summary-section {
+    background-color: #87d1ff !important;
+    border-radius: 18px !important;
+    box-shadow: none !important;
+    border: none !important;
+    padding: 18px 18px 12px 18px !important;
+    margin-bottom: 25px;
+}
+
+.summary-section-title {
+    font-size: 1.75rem;
+    font-family: 'Segoe UI', Arial, system-ui, sans-serif;
+    font-weight: 400;
+    color: #111;
+    margin-bottom: 0.2rem;
+    margin-top: 0.5rem;
+    letter-spacing: 0.01em;
+    text-align: left;
+    line-height: 1.1;
+}
+
+.summary-title {
+    font-size: 1.08rem !important;
+    font-weight: 400 !important;
+    color: #222 !important;
+    margin-bottom: 0 !important;
+    margin-top: 0 !important;
+    letter-spacing: 0.01em !important;
+    text-align: left !important;
+    line-height: 1.1 !important;
+    border-bottom: none !important;
+    background: none !important;
+    padding-bottom: 0 !important;
+}
+
+.summary-grid {
+    background: transparent !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    gap: 10px 0 !important;
+}
+
+.summary-item {
+    background: #87d1ff !important;
+    border-radius: 9999px !important;
+    box-shadow: none !important;
+    border: none !important;
+    margin-bottom: 10px !important;
+    padding: 8px 18px !important;
+    display: flex;
+    align-items: center;
+    font-size: 1.08rem;
+    font-weight: 500;
+    color: #222;
+    transition: none !important;
+}
+
+.summary-item:hover {
+    background: #87d1ff !important;
+    transform: none !important;
+}
+
+.summary-label {
+    font-weight: 600;
+    color: #1a3a4a;
+    margin-right: 10px;
+    font-size: 1em;
+    text-transform: none;
+    letter-spacing: 0;
+}
+
+.summary-value {
+    font-size: 1.08em;
+    color: #1a3a4a;
+    font-weight: 500;
+}
+
+/* Red pill for summary values */
+.summary-pill {
+    background: #ef3434 !important;
+    color: #fff !important;
+    border-radius: 9999px !important;
+    padding: 6px 18px !important;
+    margin: 0 6px !important;
+    display: inline-block !important;
+    font-weight: 500 !important;
+    font-size: 1rem !important;
+    border: none !important;
+    margin-right: 10px !important;
+    margin-bottom: 8px !important;
+    vertical-align: middle;
+    white-space: nowrap;
+}
+
+/* Special styling for pain level display */
+.summary-item.pain-level {
+    background-color: #eef2ff;
+    border-left: 4px solid #3b82f6;
+}
+
+.summary-item.pain-duration {
+    background-color: #f0fdf4;
+    border-left: 4px solid #22c55e;
+}
+
+.summary-item.pain-location {
+    background-color: #fef2f2;
+    border-left: 4px solid #ef4444;
+}
+
+.summary-item.pain-type {
+    background-color: #fff7ed;
+    border-left: 4px solid #f97316;
+}
+
+@media (max-width: 640px) {
+    .summary-section {
+        padding: 10px !important;
+        margin: 10px !important;
+    }
+    .summary-item {
+        padding: 6px 10px !important;
+        font-size: 0.98rem;
+    }
+    .summary-pill {
+        padding: 5px 10px !important;
+        font-size: 0.95rem !important;
+    }
+}
+
+.form-container {
+    overflow-y: auto;
+    padding-bottom: 60px; 
+    margin-top: 30px;
+    width: 100%;
+    max-width: 100vw;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.button-container {
+position: sticky;
+bottom: 20px;
+background-color: rgba(255, 255, 255, 0.7); 
+padding: 15px 20px;
+margin-top: 20px;
+z-index: 10;
+border-radius: 30px; 
+display: flex;
+justify-content: center; 
+align-items: center;
+max-width: 90%;
+margin-left: auto;
+margin-right: auto;
+backdrop-filter: blur(5px); 
+box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05); 
+}
+
+.button-container button + button {
+margin-left: 15px;
+}
+
+#step-pain .button-container, 
+#step-summary .button-container {
+justify-content: space-between;
+width: 100%;
+max-width: 500px;
+margin-left: auto;
+margin-right: auto;
+}
+
+@media (max-width: 640px) {
+    .pain-assessment-container {
+        padding-bottom: 80px;
+    }
+    
+    .pain-level-container {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+    }
+    
+    .pain-duration-container {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .pain-duration-container .pain-option {
+        width: 100%;
+    }
+}
+
+.duration-container {
+    width: 100%;
+    background-color: #d5effe;
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 1rem;
+    box-shadow: none !important;
+}
+
+.duration-option {
+    margin-bottom: 1.5rem;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    border: 1px solid #e5e7eb;
+}
+
+.duration-option:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.main-duration {
+    padding: 1rem 1.5rem;
+    background-color: #f8fafc;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: all 0.3s ease;
+    border-left: 4px solid transparent;
+}
+
+.main-duration:hover {
+    background-color: #f1f5f9;
+}
+
+.main-duration.active {
+    background: #ffe5e5 !important;
+    border-left-color: #ef4444 !important;
+}
+
+.main-duration input[type="radio"] {
+    width: 20px;
+    height: 20px;
+    border: 2px solid #cbd5e1;
+    border-radius: 50%;
+    transition: all 0.2s ease;
+    cursor: pointer;
+    position: relative;
+    appearance: none;
+    background-color: white;
+}
+
+.main-duration input[type="radio"]:checked {
+    border-color: #3b82f6;
+    background-color: #3b82f6;
+}
+
+.main-duration input[type="radio"]:checked::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 8px;
+    height: 8px;
+    background-color: white;
+    border-radius: 50%;
+}
+
+.main-duration label {
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: #1f2937;
+    flex-grow: 1;
+}
+
+.sub-duration {
+    margin-left: 0;
+    background-color: white;
+    overflow: hidden;
+    max-height: 0;
+    transition: all 0.3s ease;
+    opacity: 0;
+}
+
+.sub-duration.active {
+    max-height: 500px;
+    opacity: 1;
+    padding: 1rem;
+    border-top: 1px solid #e5e7eb;
+}
+
+.duration-sub-option {
+    padding: 0.75rem 1rem;
+    margin: 0.5rem 0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+}
+
+.duration-sub-option:hover {
+    background-color: #f8fafc;
+}
+
+.duration-sub-option input[type="radio"] {
+    width: 18px;
+    height: 18px;
+    border: 2px solid #cbd5e1;
+    border-radius: 50%;
+    transition: all 0.2s ease;
+    cursor: pointer;
+    position: relative;
+    appearance: none;
+    background-color: white;
+}
+
+.duration-sub-option input[type="radio"]:checked {
+    border-color: #3b82f6;
+    background-color: #3b82f6;
+}
+
+.duration-sub-option input[type="radio"]:checked::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 6px;
+    height: 6px;
+    background-color: white;
+    border-radius: 50%;
+}
+
+.duration-sub-option label {
+    font-size: 1rem;
+    color: #4b5563;
+    cursor: pointer;
+}
+
+.duration-sub-option:hover label {
+    color: #1f2937;
+}
+
+/* Custom Duration Styling */
+.custom-duration-input {
+    margin-bottom: 1rem;
+}
+
+.custom-duration-input label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #4b5563;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 0.5rem;
+    display: block;
+}
+
+.custom-duration-input input {
+    width: 100%;
+    padding: 0.75rem;
+    border: 2px solid #e5e7eb;
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: all 0.2s ease;
+    background-color: #f8fafc;
+}
+
+.custom-duration-input input:focus {
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+    outline: none;
+    background-color: white;
+}
+
+.custom-duration-input input:hover {
+    border-color: #cbd5e1;
+    background-color: #f1f5f9;
+}
+
+/* Add visual indicators for selected state */
+.duration-option.selected {
+    border-color: #ef4444 !important;
+    box-shadow: 0 0 0 1px #ef4444 !important;
+}
+
+.duration-option.selected .main-duration {
+    background: #ffe5e5 !important;
+    border-left-color: #ef4444 !important;
+}
+
+@media (max-width: 640px) {
+    .duration-container {
+        padding: 15px;
+        margin: 0 10px;
+    }
+
+    .main-duration {
+        padding: 0.75rem 1rem;
+    }
+
+    .duration-sub-option {
+        padding: 0.5rem 0.75rem;
+    }
+
+    .custom-duration-input input {
+        padding: 0.5rem;
+    }
+}
+
+/* Add a container for the severity options to ensure proper alignment */
+.severity-options {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    width: 100%;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.intensity-option {
+    background: #fca5a5 !important;
+    color: #111 !important;
+    border-radius: 9999px !important;
+    border: none !important;
+    font-size: 1.1rem;
+    font-weight: 500;
+    padding: 10px 28px !important;
+    margin: 6px 8px !important;
+    box-shadow: none !important;
+    transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+    min-width: 110px;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.intensity-option:hover {
+    background: #b6e6fc !important;
+    color: #111 !important;
+}
+
+.intensity-option.selected {
+    background: #ef4444 !important;
+    color: #111 !important;
+    font-weight: 700;
+    box-shadow: 0 2px 8px rgba(239,68,68,0.10);
+    border: none !important;
+}
+
+@media (max-width: 768px) {
+    .severity-options {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+    }
+
+    .intensity-option {
+        height: 44px;
+        padding: 8px 12px;
+        font-size: 0.95rem;
+    }
+}
+
+.severity-questions-container {
+    width: 100%;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.question-item {
+    margin-bottom: 1.5rem;
+}
+
+.question-item label {
+    display: block;
+    font-size: 1rem;
+    font-weight: 500;
+    color: #374151;
+    margin-bottom: 0.5rem;
+}
+
+.question-item input[type="text"],
+.question-item textarea {
+    width: 100%;
+    padding: 0.75rem;
+    border: 2px solid #e5e7eb;
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: all 0.2s ease;
+}
+
+.question-item input[type="text"]:focus,
+.question-item textarea:focus {
+    border-color: #3b82f6;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.question-item input[type="text"]::placeholder,
+.question-item textarea::placeholder {
+    color: #7ba7c7;
+    opacity: 1;
+}
+
+/* Update severity rating container */
+.severity-rating-container,
+.severity-intensity-container,
+.severity-questions-container {
+    background-color: #d5effe !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+}
+
+.severity-level-container {
+    display: grid;
+    grid-template-columns: repeat(11, 1fr);
+    gap: 8px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 10px 0;
+}
+
+.severity-level {
+    background: #fca5a5 !important;
+    color: #111 !important;
+    border-radius: 50% !important;
+    border: none !important;
+    font-size: 1.1rem;
+    font-weight: 500;
+    transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+}
+
+.severity-level:hover {
+    background-color: #e5e7eb;
+    transform: translateY(-2px);
+}
+
+.severity-level.selected {
+    background: #ef4444 !important;
+    color: #111 !important;
+    font-weight: 700;
+    box-shadow: 0 2px 8px rgba(239,68,68,0.10);
+    border: none !important;
+    transform: scale(1.1);
+}
+
+/* Severity Intensity Styles */
+.severity-intensity-container {
+    width: 100%;
+    max-width: 800px;
+    margin: 0 auto 32px;
+    padding: 20px;
+}
+
+.pain-option,
+.intensity-option {
+    height: 80px;
+    background-color: #f3f4f6;
+    border-radius: 12px;
+    padding: 16px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    font-weight: 500;
+    border: 2px solid transparent;
+}
+
+.pain-option:hover,
+.intensity-option:hover {
+    background-color: #e5e7eb;
+    transform: translateY(-2px);
+    border-color: #3b82f6;
+}
+
+.pain-option.selected,
+.intensity-option.selected {
+    background-color: #3b82f6;
+    color: white;
+    border-color: #2563eb;
+}
+
+/* Question Styles */
+.severity-questions-container {
+    width: 100%;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* Section Headers */
+.severity-rating-container h3,
+.severity-intensity-container h3,
+.severity-questions-container h3 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #374151;
+    margin-bottom: 20px;
+    min-height: 40px;
+    display: flex;
+    align-items: center;
+}
+
+@media (max-width: 768px) {
+    .severity-level-container {
+        grid-template-columns: repeat(6, 1fr);
+        gap: 10px;
+        padding: 10px;
+    }
+
+    .severity-level {
+        width: 40px;
+        height: 40px;
+        font-size: 14px;
+    }
+
+    .severity-options {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .pain-option,
+    .intensity-option {
+        height: 60px;
+        padding: 12px;
+    }
+}
+
+/* --- PROGRESS BAR --- */
+.progress-bar-container {
+    width: 100%;
+    max-width: 600px;
+    margin: 24px auto 0 auto;
+    padding: 0 16px;
+}
+.progress-bar-bg {
+    background: #f3f4f6;
+    border-radius: 9999px;
+    height: 10px;
+    width: 100%;
+    margin: 0 auto;
+}
+.progress-bar-fill {
+    background: #f87171;
+    border-radius: 9999px;
+    height: 10px;
+    transition: width 0.3s;
+}
+
+/* --- STEP TITLE & INSTRUCTIONS --- */
+.checkin-step h2, .checkin-step h3, .step-title {
+    text-align: center;
+    font-size: 2rem;
+    font-weight: 700;
+    color: #1e293b;
+    margin-bottom: 1.5rem;
+    letter-spacing: 0.01em;
+}
+
+/* --- OPTION BUTTONS (Location, Issue, etc.) --- */
+.location-item, .issue-item, .symptom-item {
+    border-radius: 9999px !important;
+    background: #fca5a5 !important;
+    color: #111 !important;
+    border: none !important;
+    font-size: 1.1rem;
+    font-weight: 500;
+    padding: 10px 28px !important;
+    margin: 6px 8px !important;
+    box-shadow: none !important;
+    transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+    min-width: 110px;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+.location-item.selected, .issue-item.selected, .symptom-item.selected {
+    background: #ef4444 !important;
+    color: #111 !important;
+    font-weight: 700;
+    box-shadow: 0 2px 8px rgba(239,68,68,0.10);
+}
+.location-item:hover, .issue-item:hover, .symptom-item:hover {
+    background: #ffd6d6 !important;
+    color: #111 !important;
+}
+
+/* --- GENERAL LAYOUT --- */
+.form-container {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 0 0 80px 0;
+    background: none;
+}
+.body-location-container, .issue-container {
+    display: flex !important;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px 12px;
+    margin-bottom: 18px;
+}
+
+/* --- PROGRESS BAR OVERRIDE FOR HTML --- */
+.w-full.bg-gray-200.rounded-full.h-2\.5 {
+    background: #f3f4f6 !important;
+    border-radius: 9999px !important;
+    height: 10px !important;
+}
+.bg-blue-600.h-2\.5.rounded-full {
+    background: #f87171 !important;
+    border-radius: 9999px !important;
+    height: 10px !important;
+    transition: width 0.3s;
+}
+
+/* --- STEP LABELS --- */
+#step-label {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #991b1b;
+}
+
+/* --- RESPONSIVE --- */
+@media (max-width: 640px) {
+    .form-container, .checkin-step {
+        max-width: 98vw;
+        padding: 0 2vw 30px 2vw;
+    }
+    .location-item, .issue-item, .symptom-item {
+        font-size: 1rem;
+        padding: 8px 16px !important;
+        min-width: 90px;
+        min-height: 38px;
+    }
+    .next-btn, .submit-btn {
+        font-size: 1rem !important;
+        padding: 8px 18px !important;
+        min-width: 90px;
+        min-height: 38px;
+    }
+    .progress-bar-bg, .w-full.bg-gray-200.rounded-full.h-2\.5 {
+        height: 8px !important;
+    }
+    .progress-bar-fill, .bg-blue-600.h-2\.5.rounded-full {
+        height: 8px !important;
+    }
+}
+
+/* Progress bar fill color and container at bottom */
+#progress-bar-container {
+    left: 0;
+    bottom: 0;
+    width: 100vw;
+    background: transparent;
+    z-index: 50;
+    padding-bottom: 18px;
+}
+.bg-blue-600.h-2\.5.rounded-full, #progress-bar {
+    background: #00558a !important;
+    border-radius: 9999px !important;
+    height: 10px !important;
+    transition: width 0.3s;
+}
+.w-full.bg-gray-200.rounded-full.h-2\.5 {
+    background: #f3f4f6 !important;
+    border-radius: 9999px !important;
+    height: 10px !important;
+}
+#step-label, #progress-bar-container .text-sm.font-medium {
+    color: #111 !important;
+}
+@media (max-width: 640px) {
+    #progress-bar-container {
+        padding-bottom: 8px;
+    }
+    .bg-blue-600.h-2\.5.rounded-full, #progress-bar {
+        height: 8px !important;
+    }
+    .w-full.bg-gray-200.rounded-full.h-2\.5 {
+        height: 8px !important;
+    }
+}
+
+.location-item:hover, .issue-item:hover, .symptom-item:hover, .pain-option:hover, .intensity-option:hover {
+    background: #ffd6d6 !important;
+    color: #111 !important;
+}
+
+/* Make progress bar text not bold */
+#step-label,
+#progress-bar-container .text-sm.font-medium,
+#progress-percentage {
+    font-weight: normal !important;
+}
+
+/* Add shadow to question sections */
+.checkin-step > .flex {
+    box-shadow: 0 4px 24px 0 rgba(0,0,0,0.10), 0 1.5px 6px 0 rgba(0,0,0,0.08);
+    background: #d5effe;
+    border-radius: 18px;
+    padding: 32px 24px;
+    margin-bottom: 32px;
+    width: 100%;
+    max-width: 100vw;
+}
+
+@media (max-width: 640px) {
+    .checkin-step > .flex {
+        padding: 16px 4px;
+        border-radius: 12px;
+        margin-bottom: 18px;
+    }
+}
+
+.severity-questions-container .question-item input[type="text"],
+.severity-questions-container .question-item textarea {
+    background-color: #eaf6fd;
+    border: 1.5px solid #b6e6fc;
+    color: #222;
+}
+.severity-questions-container .question-item input[type="text"]::placeholder,
+.severity-questions-container .question-item textarea::placeholder {
+    color: #7ba7c7;
+    opacity: 1;
+}
+
+/* Oval button style for duration options (step 4) */
+.duration-btn {
+    border-radius: 9999px !important;
+    background: #fca5a5 !important;
+    color: #111 !important;
+    border: none !important;
+    font-size: 1.1rem;
+    font-weight: 500;
+    padding: 10px 28px !important;
+    margin: 6px 8px !important;
+    box-shadow: none !important;
+    transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+    min-width: 110px;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+.duration-btn.selected {
+    background: #ef4444 !important;
+    color: #fff !important;
+    font-weight: 700;
+    box-shadow: 0 2px 8px rgba(239,68,68,0.10);
+}
+.duration-btn:hover {
+    background: #ffd6d6 !important;
+    color: #111 !important;
+}
+
+.duration-btn input[type="radio"] {
+    display: none;
+}
+
+.duration-options-row {
+    box-shadow: none !important;
+    background: none !important;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: center;
+    margin-bottom: 18px;
+}
+
+.duration-option, .sub-duration {
+    background: none !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin-bottom: 0 !important;
+}
+
+@media (max-width: 640px) {
+    .duration-btn {
+        font-size: 1rem;
+        padding: 8px 16px !important;
+        min-width: 90px;
+        min-height: 38px;
+    }
+    .duration-options-row {
+        gap: 8px;
+    }
+}
+
+.summary-section .summary-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    margin-bottom: 8px;
+    padding-bottom: 6px;
+    border-bottom: 1.5px solid #000000;
+}
+.summary-section .summary-row:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+/* Step 1 location input box style to match step 3 */
+#step-location input[type="text"] {
+    background-color: #eaf6fd;
+    border: 1.5px solid #b6e6fc;
+    color: #222;
+}
+#step-location input[type="text"]::placeholder {
+    color: #7ba7c7;
+    opacity: 1;
+}
+
+/* Step 3: Unify all section headers and improve spacing */
+#step-severity .severity-rating-container h3,
+#step-severity .severity-intensity-container h3,
+#step-severity .severity-questions-container h3 {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #1e293b;
+  margin-bottom: 1.1rem;
+  margin-top: 1.3rem;
+  text-align: center;
+  letter-spacing: 0.01em;
+  line-height: 1.3;
+}
+#step-severity .severity-rating-container h3 {
+  margin-top: 0;
+}
+#step-severity .severity-intensity-container {
+  margin-top: 0;
+}
+#step-severity .severity-questions-container {
+  margin-top: 0;
+}
+@media (max-width: 640px) {
+  #step-severity .severity-rating-container h3,
+  #step-severity .severity-intensity-container h3,
+  #step-severity .severity-questions-container h3 {
+    font-size: 1.15rem;
+    max-width: 95vw;
+    margin-bottom: 0.7rem;
+    margin-top: 0.8rem;
+  }
+}

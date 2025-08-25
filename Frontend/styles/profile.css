@@ -1,0 +1,1000 @@
+/* Profile Page Styles */
+.profile-background {
+    width: 100%;
+    height: auto;
+    min-height: 100vh;
+    position: relative;
+    overflow: visible;
+    z-index: 1;
+    padding-bottom: 50px;
+    background: #d5efff;
+}
+
+.profile-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+        "welcome welcome"
+        "icon health"
+        "personal insurance"
+        "medications medications"
+        "checkins checkins";
+    gap: 30px;
+    padding: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+    margin-top: 20px;
+    position: relative;
+}
+
+.welcome-section1 {
+    grid-area: welcome;
+    text-align: center;
+    margin-bottom: 0;
+    margin-top: 40px;
+    position: relative;
+}
+
+.welcome-section1 h1 {
+    font-size: 42px;
+    color: #333;
+    margin-bottom: 5px;
+}
+
+.welcome-section1 p {
+    font-size:1.1rem;
+    color: #666;
+    margin-bottom: 0;
+}
+
+.profile-image {
+    grid-area: icon;
+    text-align: center;
+    margin-top: 100px;
+    margin-bottom: 20px;
+    position: relative;
+    height: fit-content;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.profile-image img {
+    width: 350px;
+    height: 350px;
+    border-radius: 50%;
+    object-fit: cover;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.personal-info, .health-history, .insurance-info, .current-medications, .prior-checkins {
+    background: #afdefc;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    height: 100%;
+    text-align: left;
+}
+
+.personal-info {
+    grid-area: personal;
+    position: relative;
+}
+
+.health-history {
+    grid-area: health;
+    position: relative;
+}
+
+.insurance-info {
+    grid-area: insurance;
+    position: relative;
+}
+
+h2 {
+    font-size: 24px;
+    color: #333;
+    margin-bottom: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.edit-btn {
+    padding: 8px 16px;
+    border: none;
+    background-color: #fed97e;
+    color: #333;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background 0.3s ease;
+    position: relative;
+}
+
+.edit-btn:hover {
+    background-color: #fec94e;
+}
+
+/* Update the info grid layout */
+.info-grid1 {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    padding: 10px;
+    position: relative;
+    align-items: flex-start;
+    width: 100%;
+}
+
+.info-item1 {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 15px 0;
+    border-bottom: 1px solid #7ac4f1;
+    width: 100%;
+    align-items: flex-start;
+}
+
+.info-item1:last-child {
+    border-bottom: none;
+}
+
+.info-item1 strong {
+    font-weight: 500;
+    color: #374151;
+    font-size: 0.95rem;
+    text-align: left;
+}
+
+.info-item1 span {
+    color: #6B7280;
+    font-size: 0.95rem;
+    padding-left: 0;
+    text-align: left;
+}
+
+/* Exception for medications card */
+.current-medications .info-grid1 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.current-medications .info-item1 {
+    flex-direction: row;
+    align-items: center;
+    border-bottom: none;
+    padding: 10px 15px;
+}
+
+/* Modal Styles */
+.blur-background {
+    filter: blur(5px);
+}
+
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal-card {
+    background: #ffcaa8;
+    padding: 30px;
+    width: 95%;
+    max-width: 800px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    max-height: 90vh;
+    overflow-y: auto;
+    z-index: 1001;
+    position: relative;
+}
+
+/* Update modal card for check-ins */
+#allCheckinsModal {
+    position: fixed;
+    z-index: 9999;
+}
+
+#allCheckinsModal .modal-card {
+    position: relative;
+    background: #ffcaa8;
+    max-width: 800px;
+    width: 90%;
+    max-height: 80vh;
+    pointer-events: auto;
+}
+
+.close-modal {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    color: #333;
+    z-index: 1002;
+}
+
+.close-modal:hover {
+    color: #000;
+}
+
+/* Form Input Styles */
+input[type="text"],
+input[type="date"] {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 16px;
+    color: #333;
+    background: #f9f9f9;
+    transition: border-color 0.3s ease;
+}
+
+input[type="text"]:focus,
+input[type="date"]:focus {
+    border-color: #6c5ce7;
+    outline: none;
+}
+
+/* Profile-specific button container */
+.profile-action-buttons {
+    display: flex;
+    justify-content: flex-start;
+    gap: 10px;
+    margin-top: 20px;
+    width: 100%;
+}
+
+/* Profile-specific button styles */
+.profile-save-btn {
+    padding: 8px 24px;
+    border: none;
+    background-color: #34a853;
+    color: white;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    transition: background 0.3s ease, transform 0.2s ease;
+    flex: 0 0 auto;
+    min-width: 100px;
+}
+
+.profile-save-btn:hover {
+    background-color: #2d8a47;
+    transform: translateY(-2px);
+}
+
+.profile-cancel-btn {
+    padding: 8px 24px;
+    border: 1px solid #ccc;
+    background-color: white;
+    color: #333;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    transition: background 0.3s ease, transform 0.2s ease;
+    flex: 0 0 auto;
+    min-width: 100px;
+}
+
+.profile-cancel-btn:hover {
+    background-color: #f5f5f5;
+    transform: translateY(-2px);
+}
+
+/* Insurance Toggle Styles */
+.insurance-info h2 {
+    margin-bottom: 5px;
+}
+
+.insurance-toggle {
+    display: flex;
+    gap: 12px;
+    margin: 15px 0 25px 0;
+    justify-content: flex-start;
+}
+
+.toggle-btn {
+    padding: 8px 20px;
+    border: 1px solid #7ac4f1;
+    background-color: #d5effe;
+    color: #2196f3;
+    border-radius: 15px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.3s ease;
+    min-width: 120px;
+    text-align: center;
+}
+
+.toggle-btn.active {
+    background-color: #7ac4f1;
+    color: white;
+    transform: scale(1.05);
+}
+
+.toggle-btn:hover:not(.active) {
+    background-color: #e5f4fd;
+}
+
+.insurance-info .edit-btn {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+}
+
+.insurance-section,
+.insurance-edit-section {
+    display: none;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.insurance-section.active,
+.insurance-edit-section.active {
+    display: block;
+    opacity: 1;
+}
+
+/* Insurance Toggle Styles for main card */
+.insurance-info .toggle-btn {
+    padding: 8px 20px;
+    border: 1px solid #7ac4f1;
+    background-color: #d5effe;
+    color: #2196f3;
+    border-radius: 15px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.3s ease;
+    min-width: 120px;
+    text-align: center;
+}
+
+.insurance-info .toggle-btn.active {
+    background-color: #7ac4f1;
+    color: white;
+    transform: scale(1.05);
+}
+
+.insurance-info .toggle-btn:hover:not(.active) {
+    background-color: #e5f4fd;
+}
+
+/* Modal specific toggle button styles */
+.modal-card .toggle-btn {
+    border: 1px solid #ff9248;
+    background-color: #fff1e6;
+    color: #ff9248;
+}
+
+.modal-card .toggle-btn.active {
+    background-color: #ff9248;
+    color: white;
+}
+
+.modal-card .toggle-btn:hover:not(.active) {
+    background-color: #fff6f0;
+}
+
+/* Medications Styles */
+.current-medications {
+    grid-area: medications;
+    background: #afdefc;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    margin-bottom: 20px;
+}
+
+.medications-header {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 20px;
+    padding: 10px 15px;
+    border-bottom: 2px solid #7ac4f1;
+    margin-bottom: 10px;
+}
+
+.medications-header strong {
+    color: #333;
+    font-size: 0.95rem;
+}
+
+.medication-item {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 20px;
+    padding: 10px 15px;
+    border-bottom: 1px solid #7ac4f1;
+    margin-bottom: 5px;
+}
+
+.med-name {
+    font-weight: 600;
+    color: #333;
+}
+
+.med-dose, .med-freq {
+    color: #666;
+}
+
+.add-med-btn {
+    background-color: #ff9248;
+    color: white;
+    padding: 8px 16px;
+    border-radius: 20px;
+    border: none;
+    cursor: pointer;
+    margin: 20px 0;
+    width: 100%;
+    transition: all 0.2s ease;
+    font-weight: 500;
+}
+
+.add-med-btn:hover {
+    background-color: #ff7a1f;
+    transform: translateY(-2px);
+}
+
+/* Medication entry styling */
+.medication-entry {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr) auto;
+    gap: 10px;
+    align-items: start;
+    padding: 10px;
+    margin-bottom: 10px;
+    background: transparent;
+}
+
+.medication-entry input {
+    width: 100%;
+    padding: 8px;
+    border: none;
+    border-radius: 4px;
+    background: #fcefe5;
+}
+
+.medication-entry input:focus {
+    outline: none;
+}
+
+/* Remove medication button */
+.remove-med-btn {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: #ff9248;
+    color: white;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-size: 18px;
+}
+
+.remove-med-btn:hover {
+    background: #ff7a1f;
+    transform: scale(1.1);
+}
+
+/* Health History Specific Styles */
+.health-issues-checkboxes {
+    max-height: 200px;
+    overflow-y: auto;
+    border: none;
+    padding: 15px;
+    margin-top: 5px;
+    background: #fcefe5;
+    border-radius: 4px;
+}
+
+.health-issues-checkboxes label {
+    display: block;
+    margin-bottom: 10px;
+    color: #333;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.health-issues-checkboxes input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    accent-color: #ff9248;
+}
+
+/* Add styles for the check-ins section */
+.prior-checkins {
+    grid-area: checkins;
+    background: #afdefc;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    margin-bottom: 20px;
+}
+
+.checkin-item {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    padding: 10px 15px;
+    border-bottom: 1px solid #7ac4f1;
+    margin-bottom: 5px;
+}
+
+.checkin-date {
+    font-weight: 600;
+    color: #333;
+}
+
+.checkin-location {
+    color: #666;
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+    .profile-container {
+        grid-template-columns: 1fr;
+        grid-template-areas: 
+            "welcome"
+            "icon"
+            "health"
+            "personal"
+            "insurance"
+            "medications"
+            "checkins";
+        width: 95%;
+    }
+
+    .profile-image {
+        margin: 20px auto;
+    }
+}
+
+@media (max-width: 768px) {
+    .profile-container {
+        grid-template-columns: 1fr;
+        grid-template-areas: 
+            "welcome"
+            "icon"
+            "health"
+            "personal"
+            "insurance"
+            "medications"
+            "checkins";
+        padding: 15px;
+        width: 98%;
+        margin-top: 60px;
+    }
+
+    .profile-image {
+        grid-column: 1 / -1;
+        font-size: 80px;
+        padding: 20px;
+    }
+
+    .personal-info, .health-history, .insurance-info, .current-medications {
+        grid-column: 1 / -1;
+        grid-row: auto;
+    }
+
+    .welcome-section1 h1 {
+        font-size: 36px;
+    }
+
+    h2 {
+        font-size: 20px;
+    }
+
+    .modal-card {
+        padding: 20px;
+        margin: 15px;
+    }
+}
+
+/* Utility Classes */
+.hidden {
+    display: none !important;
+}
+
+/* Fix main container background */
+main {
+    display: block;
+    width: 100%;
+    height: auto;
+    min-height: 100vh;
+    padding-top: 80px;
+    background: #d5efff;
+    overflow-y: visible;
+}
+
+/* Update body styles */
+body {
+    min-height: 100vh;
+    overflow-y: auto;
+    margin: 0;
+    padding: 0;
+    background: #d5efff;
+}
+
+/* Remove transforms that were pushing content down */
+.personal-info,
+.health-history,
+.insurance-info,
+.profile-image,
+.edit-btn,
+.info-grid1 {
+    transform: none;
+}
+
+.no-meds-added span {
+    position: relative;
+    left: 450px; /* Moves text right */
+}
+
+/* All Check-ins Modal Styles */
+.all-checkins-list {
+    max-height: 60vh;
+    overflow-y: auto;
+    padding: 10px;
+    margin-top: 20px;
+}
+
+.all-checkins-list .checkin-item {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    padding: 15px;
+    border-bottom: 1px solid #ff9248;
+    transition: background-color 0.3s ease;
+}
+
+.all-checkins-list .checkin-item:last-child {
+    border-bottom: none;
+}
+
+.all-checkins-list .checkin-date {
+    font-weight: 600;
+    color: #333;
+    font-size: 0.95rem;
+}
+
+.all-checkins-list .checkin-location {
+    color: #666;
+    font-size: 0.95rem;
+}
+
+/* Update prior check-ins section */
+.prior-checkins h2 {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.prior-checkins .edit-btn {
+    margin-left: 10px;
+    padding: 6px 12px;
+    font-size: 14px;
+    background-color: #fed97e;
+}
+
+.prior-checkins .edit-btn:hover {
+    background-color: #fec94e;
+}
+
+/* Tutorial Modal Styles */
+.tutorial-card h2 {
+    text-align: left;
+    color: #333;
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+
+.tutorial-description {
+    color: #664433;
+    font-size: 16px;
+    margin-bottom: 25px;
+    font-style: italic;
+}
+
+.tutorial-form {
+    text-align: left;
+    width: 100%;
+}
+
+.tutorial-step {
+    text-align: left;
+    padding: 20px;
+}
+
+/* Override any global p tag styles for tutorial */
+.tutorial-step p {
+    text-align: left !important;
+    margin-left: 0 !important;
+    font-style: normal;
+    padding-left: 0;
+}
+
+/* Tutorial Insurance Section Styles */
+.tutorial-step h3 {
+    margin-bottom: 8px;
+    color: #333;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.tutorial-step .insurance-subtitle {
+    margin-top: 15px;
+    margin-bottom: 8px;
+    color: #333;
+    font-weight: 500;
+}
+
+.tutorial-step .tutorial-description {
+    margin-top: 12px;
+    margin-bottom: 25px;
+}
+
+/* Update form input backgrounds for better contrast */
+.form-group input[type="text"],
+.form-group input[type="tel"],
+.form-group input[type="date"],
+.form-group input[type="email"],
+.form-group select,
+.form-group textarea {
+    background: white;
+    border: 1px solid #d1d5db;
+}
+
+.health-issues-checkboxes {
+    background: white;
+}
+
+/* Modal-specific styles for divider lines */
+.modal-info-item {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 15px 0;
+    border-bottom: 1px solid #fcaf7e;
+    width: 100%;
+    align-items: flex-start;
+}
+
+.modal-info-item:last-child {
+    border-bottom: none;
+}
+
+.modal-medications-header {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 20px;
+    padding: 10px 15px;
+    border-bottom: 2px solid #fcaf7e;
+    margin-bottom: 10px;
+}
+
+.modal-medication-item {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 20px;
+    padding: 10px 15px;
+    border-bottom: 1px solid #fcaf7e;
+    margin-bottom: 5px;
+}
+
+.modal-checkin-item {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    padding: 10px 15px;
+    border-bottom: 1px solid #fcaf7e;
+    margin-bottom: 5px;
+}
+
+/* Navigation Buttons */
+.tutorial-navigation {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid #fcaf7e;
+}
+
+.nav-btn {
+    padding: 8px 24px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    min-width: 100px;
+}
+
+.nav-btn.back {
+    background-color: #fff1e6;
+    border: 1px solid #ff9248;
+    color: #ff9248;
+}
+
+.nav-btn.back:hover, 
+.nav-btn.back:active {
+    background-color: #fff6f0;
+    transform: translateY(-2px);
+    box-shadow: 0 2px 4px rgba(255, 146, 72, 0.2);
+}
+
+.nav-btn.next,
+.nav-btn.save {
+    background-color: #ff9248;
+    color: white;
+    border: none;
+}
+
+.nav-btn.next:hover,
+.nav-btn.next:active,
+.nav-btn.save:hover,
+.nav-btn.save:active {
+    background-color: #ff7a1f;
+    transform: translateY(-2px);
+    box-shadow: 0 2px 4px rgba(255, 146, 72, 0.3);
+}
+
+/* Update tutorial step description */
+.tutorial-step p.tutorial-description {
+    color: #664433;
+    font-size: 16px;
+    margin-bottom: 25px;
+    font-style: italic;
+}
+
+/* Make sure all tutorial descriptions have consistent styling */
+.tutorial-form .tutorial-description,
+.tutorial-step .tutorial-description,
+#step1 .tutorial-description,
+#step2 .tutorial-description,
+#step3 .tutorial-description,
+#step4 .tutorial-description {
+    color: #664433;
+}
+
+/* Profile-specific button styles */
+.modal-card .profile-save-btn {
+    padding: 8px 24px;
+    border: none;
+    background-color: #ff9248;
+    color: white;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    transition: background 0.3s ease, transform 0.2s ease;
+    flex: 0 0 auto;
+    min-width: 100px;
+}
+
+.modal-card .profile-save-btn:hover {
+    background-color: #ff7a1f;
+    transform: translateY(-2px);
+}
+
+.modal-card .profile-cancel-btn {
+    padding: 8px 24px;
+    border: 1px solid #ff9248;
+    background-color: #fff1e6;
+    color: #ff9248;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.3s ease, transform 0.2s ease;
+    flex: 0 0 auto;
+    min-width: 100px;
+}
+
+.modal-card .profile-cancel-btn:hover {
+    background-color: #fff6f0;
+    transform: translateY(-2px);
+}
+
+/* Update the add medication button in modals to match theme */
+.modal-card .add-med-btn {
+    background-color: #ff9248;
+    color: white;
+    padding: 8px 16px;
+    border-radius: 20px;
+    border: none;
+    cursor: pointer;
+    margin: 20px 0;
+    width: 100%;
+    transition: background-color 0.3s ease;
+}
+
+.modal-card .add-med-btn:hover {
+    background-color: #ff7a1f;
+}
+
+.modal-card .insurance-toggle .toggle-btn {
+    padding: 8px 20px;
+    border: 1px solid #ff9248;
+    background-color: #fff1e6;
+    color: #ff9248;
+    border-radius: 15px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.3s ease;
+    min-width: 120px;
+    text-align: center;
+}
+
+.modal-card .insurance-toggle .toggle-btn.active {
+    background-color: #ff9248;
+    color: white;
+    transform: scale(1.05);
+}
+
+.modal-card .insurance-toggle .toggle-btn:hover:not(.active) {
+    background-color: #fff6f0;
+}
+
+/* Ensure tutorial form inputs match */
+.tutorial-form input[type="text"],
+.tutorial-form input[type="tel"],
+.tutorial-form input[type="date"],
+.tutorial-form input[type="email"],
+.tutorial-form select,
+.tutorial-form textarea {
+    background: #fcefe5;
+}
+
+/* Health History specific input styles */
+#health-history-edit input,
+#health-history-edit select,
+#health-history-edit textarea,
+#health-history-modal input,
+#health-history-modal select,
+#health-history-modal textarea {
+    background: #fcefe5;
+}
+
+/* Medication entry fields */
+.medication-entry input,
+#medications-form-list input,
+#tutorial-medications-list input {
+    background: #fcefe5;
+}
+
+/* Health issues checkboxes container */
+.health-issues-checkboxes {
+    background: #fcefe5;
+}
+
+/* Make sure all modal inputs have the correct background */
+.modal-card input,
+.modal-card select,
+.modal-card textarea {
+    background: #fcefe5 !important;
+}

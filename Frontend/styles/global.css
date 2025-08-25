@@ -1,0 +1,1967 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #e6f2f7, #b9e0ed);
+    color: #333;
+    overflow-y: auto;
+}
+
+
+
+.diagonal-split-background {
+    width: 100%;
+    height: 100vh;
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+}
+
+main {
+    display: flex;
+    width: 100%;
+    height: 100vh;
+    align-items: flex-start;
+    justify-content: center;
+    overflow: hidden;
+    padding-top: 100px;
+}
+
+.left {
+    position: absolute;
+    top: 45%;
+    left: 10%;
+    transform: translateY(-50%);
+    z-index: 2;
+    text-align: left;
+    margin-top: 50px;
+}
+
+h1 {
+    font-size: 120px;
+    margin-bottom: 0;
+    color: #000000;
+    font-weight: normal;
+    line-height: 1.1;
+    margin-top: 30px;
+}
+
+p {
+    font-size: 24px;
+    color: #303030;
+    margin-bottom: 45px;
+    font-style: italic;
+    margin-left: 80px;
+}
+
+.button-container {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 30px;
+    width: 220px;
+}
+
+.login, .create-account {
+    padding: 12px 25px;
+    border: none;
+    cursor: pointer;
+    border-radius: 25px;
+    font-size: 21px;
+    font-weight: 500;
+    width: 100%;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    margin-left: 150px;
+}
+
+.login {
+    background: #fed97e;
+    color: #333;
+}
+
+.create-account {
+    background: #fbab78;
+    color: #333;
+}
+
+.login:hover, .create-account:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.social-icons {
+    display: none;
+}
+
+.right {
+    position: absolute;
+    top: 50%;
+    right: 10%;
+    transform: translateY(-50%);
+    z-index: 2;
+}
+
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fade-in {
+    opacity: 0;
+    animation: fadeIn 0.5s ease-in-out forwards;
+}
+
+.fade-in:nth-child(1) {
+    animation-delay: 0.1s;
+}
+
+.fade-in:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.fade-in:nth-child(3) {
+    animation-delay: 0.3s;
+}
+
+.fade-in:nth-child(4) {
+    animation-delay: 0.4s;
+}
+
+@media (max-width: 768px) {
+    .left, .right {
+        position: static;
+        transform: none;
+        text-align: center;
+        width: 100%;
+        padding: 20px;
+    }
+
+    h1 {
+        font-size: 48px;
+    }
+
+    .button-container {
+        flex-direction: column;
+    }
+
+    .social-icons {
+        justify-content: center;
+    }
+}
+
+#navbar header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 60px;
+    padding: 10px 20px;
+    background-color: #b9e0ed;
+    border-bottom: 1px solid #b9e0ed;
+}
+
+#navbar .logo {
+    display: flex;
+    align-items: flex-start;
+}
+
+#navbar .menu-icon {
+    font-size: 24px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    top: 0;
+    left: 0;
+    margin: 0;
+    padding: 0;
+}
+
+.dashboard-container {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.dashboard-container h1 {
+    font-size: 72px;
+    margin-bottom: 30px;
+}
+
+.circle-container {
+    display: flex;
+    justify-content: center;
+    gap: 79px;
+    max-width: 600px;
+    margin: 0 auto;
+    margin-top: 50px;
+}
+
+.circle {
+    width: 250px;
+    height: 250px;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    text-decoration: none;
+    color: white;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.circle a {
+    text-decoration: none;
+    color: inherit;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+}
+
+.circle:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+}
+
+.begin-checkin {
+    background-color: #34a853;
+}
+
+.edit-profile {
+    background-color: #1da1f2;
+}
+
+.circle i {
+    font-size: 70px;
+    margin-bottom: 15px;
+    color: white;
+}
+
+.circle h2 {
+    font-size: 24px;
+    margin: 0;
+    color: white;
+    text-decoration: none;
+}
+
+
+
+
+
+
+
+
+
+/* Profile Page Styles */
+.profile-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto 1fr;
+    gap: 20px;
+    padding: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+    margin-top: 100px;
+}
+
+.welcome-section1 {
+    grid-column: 1 / -1;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.welcome-section1 h1 {
+    font-size: 48px;
+    color: #333;
+    margin-bottom: 10px;
+}
+
+.profile-icon {
+    grid-column: 1 / 2;
+    text-align: center;
+    font-size: 120px;
+    color: #6c5ce7;
+    margin-bottom: 20px;
+}
+
+.personal-info, .health-history, .insurance-info {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.personal-info {
+    grid-column: 1 / 2;
+    grid-row: 3 / 4;
+}
+
+.health-history {
+    grid-column: 2 / 3;
+    grid-row: 2 / 3;
+}
+
+.insurance-info {
+    grid-column: 2 / 3;
+    grid-row: 3 / 4;
+}
+
+h2 {
+    font-size: 24px;
+    color: #333;
+    margin-bottom: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.edit-btn {
+    padding: 8px 16px;
+    border: none;
+    background-color: #49bde4;
+    color: white;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background 0.3s ease;
+}
+
+.edit-btn:hover {
+    background-color: #49bde4;
+}
+
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .profile-container {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto;
+    }
+
+    .profile-icon {
+        grid-column: 1 / -1;
+        font-size: 80px;
+    }
+
+    .personal-info, .health-history, .insurance-info {
+        grid-column: 1 / -1;
+        grid-row: auto;
+    }
+
+    .welcome-section1 h1 {
+        font-size: 36px;
+    }
+
+    h2 {
+        font-size: 20px;
+    }
+
+
+}
+
+.text-2xl font-bold text-gray-800 {
+    font-size: 48px;
+    margin-bottom: 50px;
+    color: #333;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+
+
+
+
+
+
+
+
+/* Hospital Page Styles */
+.hospital-container {
+    display: flex;
+    flex-direction: column;
+    gap: 35px;
+    width: 95%;
+    max-width: 1200px;
+    position: relative;
+    margin: 0 auto;
+    padding-bottom: 70px;
+    margin-top: 40px;
+    align-items: center;
+}
+
+.hospital-card {
+    background: white;
+    padding: 50px 30px;
+    min-height: 180px;
+    min-width: 700px;
+    max-width: 700px;
+    width: 700px;
+    word-break: break-word;
+    white-space: normal;
+    border-radius: 18px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    color: #333;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+    position: static;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Add specific background colors for each hospital card */
+#rwj-card {
+    background: #ef3434;
+    color: white;
+}
+
+#capital-health-card {
+    background: #02919f;
+    color: white;
+}
+
+.hospital-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+}
+
+/* Hospital name styling */
+.hospital-name {
+    font-size: 2.4rem;
+    font-family: 'Inter', 'Arial', sans-serif;
+    font-weight: 400;
+    line-height: 1.2;
+    letter-spacing: 0.01em;
+    position: static;
+    transform: none;
+    padding: 0;
+    width: 100%;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+    transition: opacity 0.8s ease;
+    opacity: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+}
+
+/* Fade out effect for hospital name */
+.hospital-name.fade-out {
+    opacity: 0.1;
+}
+
+/* Options Styling */
+.options-container {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    position: absolute;
+    bottom: 45px;
+    left: 0;
+    right: 0;
+    margin: 0 auto;
+    width: 70%;
+    z-index: 5;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    opacity: 0;
+    transform: translateY(10px);
+    animation: fadeIn 0.5s forwards;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.option {
+    background: #4CAF50;
+    padding: 12px 25px;
+    border-radius: 30px;
+    text-align: center;
+    font-size: 20px;
+    font-weight: 600;
+    color: white;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.option:hover {
+    background-color: #45a049;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* Arrow Container Styling */
+.arrow-container {
+    position: absolute;
+    bottom: 0px;
+    left: 97%;
+    transform: translateX(50%);
+    background-color: #4CAF50;
+    padding: 15px 20px;
+    border-radius: 50px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    cursor: pointer;
+    z-index: 10;
+    transition: all 0.3s ease;
+    width: 60px;
+    height: 60px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    animation: pulseIn 0.6s forwards;
+    opacity: 0;
+}
+
+@keyframes pulseIn {
+    0% {
+        opacity: 0;
+        transform: translateX(-50%) scale(0.8);
+    }
+    70% {
+        opacity: 1;
+        transform: translateX(-50%) scale(1.1);
+    }
+    100% {
+        opacity: 1;
+        transform: translateX(-50%) scale(1);
+    }
+}
+
+.arrow-icon {
+    font-size: 28px;
+    color: white;
+    transition: transform 0.3s ease;
+}
+
+.arrow-container:hover {
+    background-color: #45a049;
+    transform: translateX(-50%) scale(1.05);
+}
+
+.arrow-container:hover .arrow-icon {
+    transform: translateX(5px);
+}
+
+/* MedCheck Check-in Button Styling */
+.medcheck-checkin-btn {
+    position: static;
+    margin: 30px 0 0 860px;
+    background-color: #d5effe;
+    padding: 8px 32px;
+    border-radius: 30px;
+    border: 2px solid #000000;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.10);
+    cursor: pointer;
+    z-index: 10;
+    transition: background 0.2s, transform 0.2s;
+    display: inline-block;
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: #000000;
+    white-space: nowrap;
+    text-align: center;
+}
+
+.medcheck-checkin-btn:hover {
+    background-color: #c0e5f7;
+    transform: scale(1.04);
+}
+
+/* Background Effects */
+body::before,
+body::after {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    z-index: -1;
+}
+
+body::before {
+    background-image: url('../images/RWJ2.webp');
+}
+
+
+body::after {
+    background-image: url('../images/capital_health.png');
+}
+
+
+body.rwj-background::before {
+    opacity: 0.6;
+}
+
+
+body.capital-health-background::after {
+    opacity: 0.6;
+}
+
+.hospital-card.active {
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.25);
+    transform: translateY(-8px);
+}
+
+.hidden {
+    display: none !important;
+}
+
+
+.option.selected {
+    background-color: #2e8b57;
+    transform: scale(1.05);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+}
+
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+
+.text-gray-600.mt-2 {
+    animation: f#ffffff 1s ease-in-out;
+}
+
+
+
+
+
+
+
+
+/* Profile background */
+.profile-background {
+    position: relative;
+    transform: translateY(-100px);
+}
+
+
+.profile-container {
+    position: relative;
+    transform: translateY(-10px);
+}
+
+
+.welcome-section1 {
+    position: relative;
+    transform: translateY(-10px);
+}
+
+
+.profile-icon {
+    position: relative;
+    transform: translateY(50px);
+}
+
+
+.personal-info {
+    position: relative;
+    transform: translateY(-10px);
+}
+
+
+.health-history {
+    position: relative;
+    transform: translateY(-10px);
+}
+
+
+.insurance-info {
+    position: relative;
+    transform: translateY(-10px);
+}
+
+
+.edit-btn {
+    position: relative;
+    transform: translateY(-10px);
+}
+
+
+.info-grid1 {
+    position: relative;
+    transform: translateY(-10px);
+}
+
+
+
+
+/* Style for input fields */
+input[type="text"],
+input[type="date"] {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 16px;
+    color: #333;
+    background: #f9f9f9;
+    transition: border-color 0.3s ease;
+}
+input[type="text"]:focus,
+input[type="date"]:focus {
+    border-color: #6c5ce7;
+    outline: none;
+}
+
+
+/* Adjust the edit button */
+.edit-btn {
+    padding: 8px 16px;
+    border: none;
+    background-color: #49bde4;
+    color: white;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background 0.3s ease;
+}
+
+.edit-btn:hover {
+    background-color: #3aa8cc;
+}
+
+/* Ensure the profile container layout remains intact */
+.profile-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto 1fr;
+    gap: 20px;
+    padding: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+    margin-top: 100px;
+}
+
+.welcome-section1 {
+    grid-column: 1 / -1;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.profile-icon {
+    grid-column: 1 / 2;
+    text-align: center;
+    font-size: 120px;
+    color: #6c5ce7;
+    margin-bottom: 20px;
+}
+
+/* Ensure consistent height for cards */
+.personal-info,
+.health-history,
+.insurance-info {
+    min-height: 300px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    margin-bottom: 20px;
+}
+
+#personal-info-view,
+#personal-info-edit,
+#health-history-view,
+#health-history-edit,
+#insurance-info-view,
+#insurance-info-edit {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .profile-container {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto;
+    }
+
+    .profile-icon {
+        grid-column: 1 / -1;
+        font-size: 80px;
+    }
+
+    .personal-info, .health-history, .insurance-info {
+        grid-column: 1 / -1;
+        grid-row: auto;
+    }
+
+}
+
+/* Save Button */
+.save-btn {
+    padding: 8px 16px;
+    border: none;
+    background-color: #34a853;
+    color: white;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    transition: background 0.3s ease, transform 0.2s ease;
+    margin-right: 10px; /* Space between buttons */
+}
+
+.save-btn:hover {
+    background-color: #2d8a47;
+    transform: translateY(-2px);
+}
+
+/* Cancel Button */
+.cancel-btn {
+    padding: 8px 16px;
+    border: 1px solid #ccc;
+    background-color: white;
+    color: #333;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.cancel-btn:hover {
+    background-color: #f5f5f5;
+    transform: translateY(-2px);
+}
+
+/* Blur effect for the background */
+.blur-background {
+    filter: blur(5px);
+    pointer-events: none;
+}
+
+/* Modal overlay */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+/* Modal card */
+.modal-card {
+    background: white;
+    padding: 30px;
+    width: 95%;
+    max-width: 800px; /* Increased width for better spacing */
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    max-height: 90vh;
+    overflow-y: auto;
+    z-index: 1001;
+}
+
+/* Close button for the modal */
+.close-modal {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    color: #333;
+}
+
+.close-modal:hover {
+    color: #000;
+}
+
+/* Info Grid Layout */
+.info-grid1 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    padding: 10px;
+}
+
+
+/* Info Item Styling */
+.info-item1 {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.info-item1 strong {
+    font-weight: 500;
+    color: #333;
+}
+
+.info-item1 span {
+    color: #666;
+}
+
+
+.text-gray-600.mt-2 {
+    animation: fadeIn 1s ease-in-out;
+}
+
+
+
+
+
+
+
+
+/* Capital Health & RWJ Landing Page*/
+
+
+.welcome-section {
+    background-size: cover;
+    background-position: center;
+    height: 250px;
+    min-height: 250px;
+    max-height: 250px; 
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    position: relative;
+    padding-left: 10%;
+}
+
+.welcome-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 212, 212, 0.5);
+}
+
+.welcome-content {
+    position: relative;
+    z-index: 10;
+    text-align: left;
+}
+
+.welcome-content h1 {
+    color: black;
+    font-size: 5rem;
+    line-height: 1.1;
+    margin-bottom: 0.25rem;
+}
+
+.welcome-content h2 {
+    color: black;
+    font-size: 1.5rem;
+    margin-left: 0.5rem;
+}
+.wait-time-circle {
+    width: 250px;
+    height: 250px;
+    border-radius: 50%;
+    background: #ff8a8a !important;
+    color: #fff !important;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+
+.check-in-container {
+    position: fixed;
+    bottom: 40px;
+    right: 40px;
+    display: flex;
+    align-items: center;
+    z-index: 50;
+}
+
+.check-in-text {
+    margin-right: 15px;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #333;
+}
+
+.check-in-arrow {
+    background-color: #4CAF50;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.check-in-arrow:hover {
+    background-color: #45a049;
+    transform: scale(1.05);
+}
+
+.check-in-arrow i {
+    color: white;
+    font-size: 24px;
+}
+
+.text-2xl
+{
+    color: black;
+}
+
+
+
+
+/* Notification Panel Styles */
+.notification-panel {
+    position: absolute;
+    top: 60px;
+    right: 20px;
+    min-width: 350px;
+    max-width: 400px;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    transform-origin: top right;
+    transform: scale(0.95);
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+    z-index: 1000;
+}
+
+.notification-panel.active {
+    transform: scale(1);
+    opacity: 1;
+    visibility: visible;
+}
+
+.notification-item {
+    padding: 16px 20px;
+    border-bottom: 1px solid #eef1f5;
+    font-size: 14px;
+    color: #333;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: background-color 0.2s ease;
+    background-color: white;
+}
+
+.notification-item:last-child {
+    border-bottom: none;
+}
+
+.notification-item:hover {
+    background-color: #f8faff;
+}
+
+.notification-item.unread {
+    background-color: #f0f7ff;
+}
+
+.notification-item.unread:hover {
+    background-color: #e8f3ff;
+}
+
+.notification-item i {
+    color: #4CAF50;
+    font-size: 18px;
+    min-width: 24px;
+}
+
+.notification-item span {
+    font-weight: 400;
+    line-height: 1.4;
+    color: #2c3e50;
+    flex: 1;
+}
+
+.notification-item .timestamp {
+    font-size: 12px;
+    color: #94a3b8;
+    margin-top: 4px;
+    display: block;
+}
+
+/* Empty state styling */
+.notification-empty {
+    padding: 20px;
+    text-align: center;
+    color: #94a3b8;
+    font-size: 14px;
+}
+
+/* Scrollbar styling for the notification panel */
+.notification-panel::-webkit-scrollbar {
+    width: 6px;
+}
+
+.notification-panel::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 3px;
+}
+
+.notification-panel::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 3px;
+}
+
+.notification-panel::-webkit-scrollbar-thumb:hover {
+    background: #a8a8a8;
+}
+
+/* Style for the notification icon when panel is open */
+.notification-icon.active {
+    color: #6c5ce7;
+}
+
+/* Add a subtle arrow at the top of the panel */
+.notification-panel::before {
+    content: '';
+    position: absolute;
+    top: -8px;
+    right: 24px;
+    width: 16px;
+    height: 16px;
+    background: white;
+    transform: rotate(45deg);
+    box-shadow: -2px -2px 5px rgba(0, 0, 0, 0.04);
+}
+
+/* Add these styles to your existing notification styles */
+
+.see-all-notifications {
+    padding: 12px 20px;
+    text-align: center;
+    border-top: 1px solid #eef1f5;
+    background-color: #f8faff;
+}
+
+.see-all-notifications a {
+    color: #4CAF50;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    display: block;
+    transition: color 0.2s ease;
+}
+
+.see-all-notifications a:hover {
+    color: #3d8b40;
+}
+
+/* For the all notifications page */
+.all-notifications-container {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 30px;
+    height: calc(100vh - 120px);
+    display: flex;
+    flex-direction: column;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.all-notifications-header {
+    margin-bottom: 40px;
+    text-align: center;
+    flex-shrink: 0;
+}
+
+.all-notifications-header h1 {
+    font-size: 42px;
+    color: #2c3e50;
+    margin-bottom: 15px;
+    font-weight: 600;
+}
+
+.all-notifications-header p {
+    font-size: 16px;
+    color: #64748b;
+}
+
+.notifications-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    overflow-y: auto;
+    padding: 10px 20px;
+    flex-grow: 1;
+}
+
+/* Update notification item styles for larger appearance */
+.notifications-grid .notification-item {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    padding: 24px 30px;
+    border: 1px solid #eef1f5;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.notifications-grid .notification-item i {
+    font-size: 24px;
+    color: #4CAF50;
+    min-width: 32px;
+    text-align: center;
+}
+
+.notifications-grid .notification-item span {
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+.notifications-grid .notification-item .timestamp {
+    font-size: 14px;
+    color: #64748b;
+    margin-top: 6px;
+}
+
+.notifications-grid .notification-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s ease;
+}
+
+.notifications-grid .notification-item.unread {
+    background-color: #f0f7ff;
+    border-left: 4px solid #4CAF50;
+}
+
+/* Scrollbar styling */
+.notifications-grid::-webkit-scrollbar {
+    width: 8px;
+}
+
+.notifications-grid::-webkit-scrollbar-track {
+    background: #f1f1f5;
+    border-radius: 4px;
+}
+
+.notifications-grid::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 4px;
+}
+
+.notifications-grid::-webkit-scrollbar-thumb:hover {
+    background: #a8a8a8;
+}
+
+/* Style for the "more notifications" message */
+.more-notifications {
+    text-align: center;
+    color: #64748b;
+    padding: 20px !important;
+    font-size: 16px !important;
+    background: #f8fafc !important;
+    border: 1px dashed #e2e8f0 !important;
+}
+
+/* refresh button*/
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.animate-spin {
+    animation: spin 1s linear infinite;
+}
+
+
+
+
+
+
+
+.health-issues-checkboxes {
+    max-height: 200px;
+    overflow-y: auto;
+    border: 1px solid #ddd;
+    padding: 10px;
+    margin-top: 5px;
+}
+
+.health-issues-checkboxes label {
+    display: block;
+    margin-bottom: 5px;
+}
+
+.health-issues-checkboxes input[type="checkbox"] {
+    margin-right: 8px;
+}
+
+/* Health History Form Specific Styles */
+#health-history-edit .info-grid1 {
+    display: grid;
+    grid-template-columns: 1fr;  /* Changed to single column for better spacing */
+    gap: 25px;  /* Increased gap between items */
+    padding: 20px 0;
+}
+
+#health-history-edit .info-item1 {
+    display: flex;
+    flex-direction: column;  /* Stack label and input vertically */
+    gap: 10px;
+}
+
+#health-history-edit .info-item1 strong {
+    font-size: 0.95rem;
+    color: #374151;
+    margin-bottom: 5px;
+}
+
+/* Input and Textarea Styles */
+#health-history-edit input[type="text"],
+#health-history-edit textarea {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #e5e7eb;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+    background-color: #f9fafb;
+}
+
+#health-history-edit textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+#health-history-edit input[type="text"]:focus,
+#health-history-edit textarea:focus {
+    border-color: #49bde4;
+    background-color: #fff;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(73, 189, 228, 0.1);
+}
+
+/* Select Dropdown Styles */
+#health-history-edit select {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #e5e7eb;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    background-color: #f9fafb;
+    cursor: pointer;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%23666666'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    background-size: 16px;
+}
+
+#health-history-edit select:focus {
+    border-color: #49bde4;
+    background-color: #fff;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(73, 189, 228, 0.1);
+}
+
+/* Health Issues Checkboxes Container */
+#health-history-edit .health-issues-checkboxes {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    padding: 16px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    background-color: #f9fafb;
+    max-height: 300px;
+    overflow-y: auto;
+    width:100%;
+    box-sizing: border-box;
+}
+
+#health-history-edit .health-issues-checkboxes label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px;
+    border-radius: 4px;
+    transition: background-color 0.2s ease;
+    font-size: 14px;
+    color: #374151;
+}
+
+#health-history-edit .health-issues-checkboxes label:hover {
+    background-color: #f3f4f6;
+}
+
+#health-history-edit .health-issues-checkboxes input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    border: 1px solid #d1d5db;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+/* Button Container Styles */
+#health-history-edit .button-container {
+    display: flex;
+    justify-content: flex-end;
+    gap: 15px;
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid #e5e7eb;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 640px) {
+    #health-history-edit .health-issues-checkboxes {
+        grid-template-columns: 1fr;
+    }
+
+    .modal-card {
+        padding: 20px;
+        margin: 15px;
+    }
+}
+
+/* Insurance Toggle Buttons */
+.insurance-toggle {
+    display: flex;
+    gap: 8px;
+    margin-right: 12px;
+}
+
+.toggle-btn {
+    padding: 6px 12px;
+    border: 1px solid #49bde4;
+    background-color: white;
+    color: #49bde4;
+    border-radius: 15px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.3s ease;
+}
+
+.toggle-btn.active {
+    background-color: #49bde4;
+    color: white;
+}
+
+.insurance-section,
+.insurance-edit-section {
+    display: none;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.insurance-section.active,
+.insurance-edit-section.active {
+    display: block;
+    opacity: 1;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Add smooth transition for toggle buttons */
+.toggle-btn {
+    padding: 6px 12px;
+    border: 1px solid #49bde4;
+    background-color: white;
+    color: #49bde4;
+    border-radius: 15px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.3s ease;
+}
+
+.toggle-btn.active {
+    background-color: #49bde4;
+    color: white;
+    transform: scale(1.05);
+}
+
+/* Add margin bottom to the toggle in edit modal */
+.modal-card .insurance-toggle {
+    margin-bottom: 20px;
+}
+
+/* Style for section headers in edit modal */
+.modal-card h3 {
+    color: #333;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 8px;
+    margin-bottom: 16px;
+}
+
+/* Current Medications Styles */
+.current-medications {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    grid-column: 1 / 2;
+    grid-row: 2 / 3;
+}
+
+.medication-item {
+    padding: 10px;
+    border-bottom: 1px solid #eee;
+    margin-bottom: 10px;
+}
+
+.med-name {
+    font-weight: 600;
+    color: #333;
+}
+
+.med-dose, .med-freq {
+    color: #666;
+}
+
+.add-med-btn {
+    background-color: #49bde4;
+    color: white;
+    padding: 8px 16px;
+    border-radius: 20px;
+    border: none;
+    cursor: pointer;
+    margin: 20px 0;
+    width: 100%;
+    transition: background-color 0.3s ease;
+}
+
+.add-med-btn:hover {
+    background-color: #3aa8cc;
+}
+
+.medication-entry {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr) auto;
+    gap: 10px;
+    align-items: start;
+    padding: 10px;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    margin-bottom: 10px;
+}
+
+.medication-entry input {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #e5e7eb;
+    border-radius: 4px;
+}
+
+.remove-med-btn {
+    background-color: #ff4444;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.3s ease;
+}
+
+.remove-med-btn:hover {
+    background-color: #cc0000;
+}
+
+/* Update/add these styles for the medications section */
+.medications-header {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 20px;
+    padding: 10px 15px;
+    border-bottom: 2px solid #eee;
+    margin-bottom: 10px;
+}
+
+.medications-header strong {
+    color: #333;
+    font-size: 0.95rem;
+}
+
+.medication-item {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 20px;
+    padding: 10px 15px;
+    border-bottom: 1px solid #eee;
+    margin-bottom: 5px;
+}
+
+.med-name, .med-dose, .med-freq {
+    color: #666;
+}
+
+/* Update the existing medication styles */
+#medications-list {
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+#medications-list:empty::after {
+    content: 'No medications added';
+    display: block;
+    text-align: center;
+    color: #747474;
+    padding: 20px;
+    font-style: italic;
+}
+
+/* Chat Button and Interface Styles */
+.chat-button {
+    position: fixed;
+    bottom: 30px;
+    left: 30px;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background-color: #4CAF50;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    transition: all 0.3s ease;
+    z-index: 1000;
+}
+
+.chat-button:hover {
+    transform: scale(1.05);
+    background-color: #45a049;
+}
+
+.chat-button i {
+    font-size: 24px;
+}
+
+.chat-interface {
+    position: fixed;
+    bottom: 100px;
+    left: 30px;
+    width: 350px;
+    height: 500px;
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+    display: flex;
+    flex-direction: column;
+    z-index: 1000;
+    transform: translateX(-120%);
+    transition: transform 0.3s ease;
+}
+
+.chat-interface.active {
+    transform: translateX(0);
+}
+
+.chat-header {
+    padding: 15px;
+    background-color: #4CAF50;
+    color: white;
+    border-radius: 12px 12px 0 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.chat-header h3 {
+    margin: 0;
+    font-size: 1.1rem;
+}
+
+.chat-header .close-chat {
+    background: none;
+    border: none;
+    color: white;
+    cursor: pointer;
+    font-size: 1.2rem;
+}
+
+.chat-messages {
+    flex: 1;
+    padding: 15px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.message {
+    max-width: 80%;
+    padding: 10px 15px;
+    border-radius: 15px;
+    font-size: 0.95rem;
+    line-height: 1.4;
+}
+
+.message.sent {
+    background-color: #4CAF50;
+    color: white;
+    align-self: flex-end;
+    border-bottom-right-radius: 5px;
+}
+
+.message.received {
+    background-color: #f0f0f0;
+    color: #333;
+    align-self: flex-start;
+    border-bottom-left-radius: 5px;
+}
+
+.chat-input {
+    padding: 15px;
+    border-top: 1px solid #eee;
+    display: flex;
+    gap: 10px;
+}
+
+.chat-input input {
+    flex: 1;
+    padding: 10px 15px;
+    border: 1px solid #ddd;
+    border-radius: 20px;
+    font-size: 0.95rem;
+    outline: none;
+}
+
+.chat-input input:focus {
+    border-color: #4CAF50;
+}
+
+.chat-input button {
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.chat-input button:hover {
+    background-color: #45a049;
+}
+
+/* Patient Selection Modal for Nurses */
+.patient-selection-modal {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+    width: 400px;
+    max-height: 80vh;
+    overflow-y: auto;
+    z-index: 1100;
+    display: none;
+}
+
+.patient-selection-modal.active {
+    display: block;
+}
+
+.patient-selection-header {
+    padding: 15px;
+    background-color: #4CAF50;
+    color: white;
+    border-radius: 12px 12px 0 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.patient-selection-header h3 {
+    margin: 0;
+    font-size: 1.1rem;
+}
+
+.patient-selection-header .close-modal {
+    background: none;
+    border: none;
+    color: white;
+    cursor: pointer;
+    font-size: 1.2rem;
+}
+
+.patient-list {
+    padding: 15px;
+}
+
+.patient-item {
+    padding: 10px 15px;
+    border-bottom: 1px solid #eee;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.patient-item:hover {
+    background-color: #f5f5f5;
+}
+
+.patient-item:last-child {
+    border-bottom: none;
+}
+
+
+
+.fade-in.with-circles {
+    position: relative;
+    display: inline-block;
+    padding: 0 0.8em; /* Adjust spacing around circles */
+}
+
+.fade-in.with-circles::before,
+.fade-in.with-circles::after {
+    content: "●";
+    font-size: 0.5em; /* Adjust circle size (smaller than text) */
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    opacity: 1; /* Optional: Slightly transparent */
+}
+
+.fade-in.with-circles::before {
+    left: 0;
+}
+
+.fade-in.with-circles::after {
+    right: 0;
+}
+
+/* Hide card background when options are shown */
+.hide-card-bg {
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+/* Custom option colors for each hospital */
+.option.rwj-option {
+    background: #ef3434 !important;
+}
+.option.capital-option {
+    background: #02919f !important;
+}
+
+
+.select-location-title {
+    font-size: 2.78em;
+    font-family: 'Inter', 'Arial', sans-serif;
+    font-weight: 400;
+    color: #000;
+    margin-top: 60px;
+    margin-bottom: 30px;
+    margin-left: -500px;
+    text-align: left;
+}
+
+
+
+.button-container22 {
+    display: flex;
+    justify-content: flex-end;
+    width: 100%;
+    padding-right: 35rem; 
+    margin-top: 5rem;
+}
+
+.custom-continue-btn {
+    background-color: #24abff; 
+    color: #000000;            
+    font-weight: 400;         /* Changed from 600 to 400 to make text thinner */
+    padding: 0.5rem 2rem;      
+    border-radius: 2rem;       /* Changed from 0.5rem to 2rem to make button oval-shaped */
+    transition: background-color 0.2s;
+    font-size: 1rem;           
+}
+
+.custom-continue-btn:hover {
+    background-color: #2563eb; 
+}
+
+@media (max-width: 768px) {
+    .welcome-section {
+        height: 160px;
+        min-height: 140px;
+        padding-left: 5%;
+    }
+    
+    .welcome-content h1 {
+        font-size: 3rem;
+    }
+    
+    .welcome-content h2 {
+        font-size: 2rem;
+    }
+}
+
+/* OVERRIDE: Make all wait time circles light red for delay notification */
+.wait-time-circle, #delayNotification .time-circle {
+    background: #ff8a8a !important;
+    color: #fff !important;
+}

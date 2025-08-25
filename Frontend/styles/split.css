@@ -1,0 +1,43 @@
+.diagonal-split-background {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  min-height: 100vh;
+  z-index: 1; 
+}
+
+.diagonal-split-background:before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 57%; 
+  height: 100%;
+  background: #d5efff; 
+  clip-path: polygon(0 0, 100% 0, 70% 100%, 0 100%); 
+  z-index: -1; 
+}
+
+.diagonal-split-background:after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 60%; 
+  height: 100%;
+  background-image: url("../images/life_style.jpg"); 
+  background-size: cover; 
+  background-position: center; 
+  z-index: -2; 
+  opacity: 0; 
+  animation: fadeIn 2s ease-in-out forwards;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0; 
+  }
+  to {
+    opacity: 1; 
+  }
+}

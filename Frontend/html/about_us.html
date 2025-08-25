@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../styles/global.css">
+    <link rel="stylesheet" href="../styles/about_us.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <div id="navbar"></div>
+
+    <!-- Image Carousel Section -->
+    <div class="carousel-container">
+        <div class="carousel-image-wrapper">
+            <img src="../images/about_us1.png" alt="About Us 1" class="carousel-image" id="carousel-image">
+            <div class="carousel-fab-group" id="carousel-fab-group">
+                <button class="carousel-fab" id="carousel-up" aria-label="Previous image">
+                    <i class="fas fa-arrow-up"></i>
+                </button>
+                <button class="carousel-fab" id="carousel-down" aria-label="Next image">
+                    <i class="fas fa-arrow-down"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="navbar.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        const images = [
+            '../images/about_us1.png',
+            '../images/about_us2.png',
+            '../images/about_us3.png'
+        ];
+        let currentIndex = 0;
+        const carouselImage = document.getElementById('carousel-image');
+        const upBtn = document.getElementById('carousel-up');
+        const downBtn = document.getElementById('carousel-down');
+
+        function updateButtons() {
+    if (currentIndex === 0) {
+        // First slide - show only down button
+        upBtn.style.display = 'none';
+        downBtn.style.display = 'flex';
+        
+        // Reset position to default bottom right
+        document.getElementById('carousel-fab-group').style.bottom = '20px';
+        document.getElementById('carousel-fab-group').style.right = '20px';
+        document.getElementById('carousel-fab-group').style.top = 'auto';
+        document.getElementById('carousel-fab-group').style.left = 'auto';
+        document.getElementById('carousel-fab-group').style.transform = 'none';
+        
+    } else if (currentIndex === 1) {
+        // Second slide (specifically) - position buttons in the middle right
+        upBtn.style.display = 'flex';
+        downBtn.style.display = 'flex';
+        
+        // Position in middle right
+        const fabGroup = document.getElementById('carousel-fab-group');
+        fabGroup.style.bottom = 'auto';
+        fabGroup.style.right = '20px';
+        fabGroup.style.top = '50%';
+        fabGroup.style.transform = 'translateY(-50%)';
+        
+    } else if (currentIndex === images.length - 1) {
+        // Last slide - show only up button
+        upBtn.style.display = 'flex';
+        downBtn.style.display = 'none';
+        
+        // Reset position to default bottom right
+        document.getElementById('carousel-fab-group').style.bottom = '20px';
+        document.getElementById('carousel-fab-group').style.right = '20px';
+        document.getElementById('carousel-fab-group').style.top = 'auto';
+        document.getElementById('carousel-fab-group').style.left = 'auto';
+        document.getElementById('carousel-fab-group').style.transform = 'none';
+        
+    } else {
+        // Middle slides - show both buttons
+        upBtn.style.display = 'flex';
+        downBtn.style.display = 'flex';
+        
+        // Reset position to default bottom right
+        document.getElementById('carousel-fab-group').style.bottom = '20px';
+        document.getElementById('carousel-fab-group').style.right = '20px';
+        document.getElementById('carousel-fab-group').style.top = 'auto';
+        document.getElementById('carousel-fab-group').style.left = 'auto';
+        document.getElementById('carousel-fab-group').style.transform = 'none';
+    }
+}
+        function slideTo(newIndex, direction) {
+            carouselImage.classList.remove('slide-up', 'slide-down');
+            void carouselImage.offsetWidth; // force reflow
+            carouselImage.classList.add(direction === 'down' ? 'slide-down' : 'slide-up');
+            setTimeout(() => {
+                carouselImage.src = images[newIndex];
+                carouselImage.alt = `About Us ${newIndex + 1}`;
+                carouselImage.classList.remove('slide-up', 'slide-down');
+                currentIndex = newIndex;
+                updateButtons();
+            }, 300);
+        }
+
+        upBtn.onclick = function() {
+            if (currentIndex > 0) {
+                slideTo(currentIndex - 1, 'up');
+            }
+        };
+        downBtn.onclick = function() {
+            if (currentIndex < images.length - 1) {
+                slideTo(currentIndex + 1, 'down');
+            }
+        };
+        updateButtons();
+    </script>
+</body>
+</html>
